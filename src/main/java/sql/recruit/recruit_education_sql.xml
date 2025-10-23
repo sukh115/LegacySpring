@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="education">
+	    <resultMap type="com.spring.recruit.vo.EducationVo" id="EducationVo">
+    	<result property="seq" 	column="SEQ"/>
+    	<result property="eduSeq" 	column="EDU_SEQ"/>
+    	<result property="schoolName" 	column="SCHOOL_NAME"/>
+    	<result property="division" column="DIVISION"/>
+    	<result property="startPeriod" 	column="START_PERIOD"/>
+    	<result property="endPeriod" 	column="END_PERIOD"/>
+    	<result property="major" column="MAJOR"/>
+    	<result property="grade" 	column="GRADE"/>
+    	<result property="location" 	column="LOCATION"/>
+    </resultMap>
+    
+    <select id="selectEducations" parameterType="long" resultMap="EducationVo">
+		SELECT *
+		FROM 
+			EDUCATION
+		WHERE
+			SEQ	 = #{seq}
+	</select>
+    
+	<insert id="insertEducation" parameterType="com.spring.recruit.vo.EducationVo" useGeneratedKeys="true" keyProperty="seq" keyColumn="SEQ">
+	    INSERT 
+	    INTO EDUCATION (
+	        SEQ, 
+	        SCHOOL_NAME, 
+	        DIVISION, 
+	        START_PERIOD, 
+	        END_PERIOD, 
+	        MAJOR, 
+	        GRADE, 
+	        LOCATION
+	    ) VALUES (
+	        #{seq}, 
+	        #{schoolName}, 
+	        #{division}, 
+	        #{startPeriod, jdbcType=DATE}, 
+	        #{endPeriod, jdbcType=DATE}, 
+	        #{major}, 
+	        #{grade, jdbcType=NUMERIC}, 
+	        #{location}
+	    )
+	</insert>
+	
+	<update id="updateEducation" parameterType="com.spring.recruit.vo.CareerVo">
+	    UPDATE EDUCATION
+	    SET SCHOOL_NAME = #{schoolName},
+	        DIVISION = #{division},
+	        START_PERIOD = #{startPeriod, jdbcType=DATE},
+	        END_PERIOD = #{endPeriod, jdbcType=DATE},
+	        MAJOR = #{major},
+	        GRADE = #{grade, jdbcType=NUMERIC},
+	        LOCATION = #{location}
+	    WHERE EDU_SEQ = #{eduSeq}
+	</update>
+	
+	<delete id="deleteEducation" parameterType="long">
+	    DELETE 
+	    	FROM 
+	    		EDUCATION 
+    		WHERE 
+    			EDU_SEQ = #{eduSeq}
+	</delete>
+	
+		<delete id="deleteEducationsBySeq" parameterType="long">
+	    DELETE 
+	    	FROM 
+	    		EDUCATION 
+    		WHERE 
+    			SEQ = #{seq}
+	</delete>
+    
+</mapper>

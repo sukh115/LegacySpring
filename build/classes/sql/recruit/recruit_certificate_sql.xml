@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="certificate">
+	    <resultMap type="com.spring.recruit.vo.CertificateVo" id="CertificateVo">
+    	<result property="seq" 	column="SEQ"/>
+    	<result property="certSeq" 	column="CERT_SEQ"/>
+    	<result property="qualifiedName" 	column="QUALIFIED_NAME"/>
+    	<result property="acquDate" column="ACQU_DATE"/>
+    	<result property="organizeName" column="ORGANIZE_NAME"/>
+    </resultMap>
+    
+        <select id="selectCertificates" parameterType="long" resultMap="CertificateVo">
+		SELECT *
+		FROM 
+			CERTIFICATE
+		WHERE
+			SEQ	 = #{seq}
+	</select>
+
+	<insert id="insertCertificate" parameterType="com.spring.recruit.vo.CertificateVo" useGeneratedKeys="true" keyProperty="seq" keyColumn="SEQ">
+	    INSERT INTO CERTIFICATE (
+	        SEQ, 
+	        QUALIFIED_NAME, 
+	        ACQU_DATE, 
+	        ORGANIZE_NAME
+	    ) VALUES (
+	        #{seq}, 
+	        #{qualifiedName}, 
+	        #{acquDate, jdbcType=DATE}, 
+	        #{organizeName}
+	    )
+	    <selectKey keyProperty="certSeq" resultType="long" order="AFTER">
+	        SELECT 
+	        	T1.CERT_SEQ 
+	        FROM 
+	        	CERTIFICATE T1 
+	        WHERE 
+	        	T1.ROWID = (
+	        SELECT 
+	        	MAX(T2.ROWID) 
+        	FROM 
+	        	CERTIFICATE T2
+	        	)
+	    </selectKey>
+	</insert>
+	
+	<update id="updateCertificate" parameterType="com.spring.recruit.vo.CertificateVo">
+	    UPDATE CERTIFICATE
+	    SET QUALIFIED_NAME = #{qualifiedName},
+	        ACQU_DATE = #{acquDate, jdbcType=DATE},
+	        ORGANIZE_NAME = #{organizeName},
+	    WHERE CERT_SEQ = #{certSeq}
+	</update>
+	
+	<delete id="deleteCertificate" parameterType="long">
+	    DELETE 
+	    	FROM 
+				CERTIFICATE 
+			WHERE 
+				CERT_SEQ  = #{certSeq}
+	</delete>
+	
+		<delete id="deleteCertificatesBySeq" parameterType="long">
+	    DELETE 
+	    	FROM 
+				CERTIFICATE 
+			WHERE 
+				SEQ  = #{seq}
+	</delete>
+
+	</mapper>

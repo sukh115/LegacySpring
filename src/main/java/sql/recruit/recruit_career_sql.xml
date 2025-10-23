@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="career">
+	    <resultMap type="com.spring.recruit.vo.CareerVo" id="CareerVo">
+    	<result property="seq" 	column="SEQ"/>
+    	<result property="carSeq" 	column="CAR_SEQ"/>
+    	<result property="compName" 	column="COMP_NAME"/>
+    	<result property="location" column="LOCATION"/>
+    	<result property="startPeriod" 	column="START_PERIOD"/>
+    	<result property="endPeriod" 	column="END_PERIOD"/>
+    	<result property="task" column="TASK"/>
+    	<result property="salary" 	column="SALARY"/>
+    </resultMap>
+    
+    <select id="selectCareers" parameterType="long" resultMap="CareerVo">
+		SELECT *
+		FROM 
+			CAREER
+		WHERE
+			SEQ	= #{seq}
+	</select>
+    
+	<insert id="insertCareer" parameterType="com.spring.recruit.vo.CareerVo" useGeneratedKeys="true" keyProperty="seq" keyColumn="SEQ">
+	    INSERT INTO CAREER (
+	        SEQ, 
+	        COMP_NAME, 
+	        LOCATION, 
+	        START_PERIOD, 
+	        END_PERIOD, 
+	        TASK, 
+	        SALARY
+	    ) VALUES (
+            #{seq},
+	        #{compName},
+	        #{location},
+	        #{startPeriod, jdbcType=DATE},
+	        #{endPeriod, jdbcType=DATE},
+	        #{task},
+	        #{salary, jdbcType=NUMERIC}
+	    )
+	</insert>
+	
+	<update id="updateCareer" parameterType="com.spring.recruit.vo.CareerVo">
+	    UPDATE CAREER
+	    SET COMP_NAME = #{compName},
+	        LOCATION = #{location},
+	        START_PERIOD = #{startPeriod, jdbcType=DATE},
+	        END_PERIOD = #{endPeriod, jdbcType=DATE},
+	        TASK = #{task},
+	        SALARY = #{salary, jdbcType=NUMERIC}
+	    WHERE CAR_SEQ = #{carSeq}
+	</update>
+    
+    <delete id="deleteCareer" parameterType="long">
+    	DELETE
+	    	FROM 
+	    		CAREER
+	    	WHERE 
+	    		CAR_SEQ  = #{carSeq}
+	</delete>
+	
+	    <delete id="deleteCareersBySeq" parameterType="long">
+    	DELETE
+	    	FROM 
+	    		CAREER
+	    	WHERE 
+	    		SEQ  = #{seq}
+	</delete>
+   
+</mapper>
